@@ -3,14 +3,14 @@
 public interface IDay
 {
     #region Properties
-    int Number { get; }
-    string ChallengeName1 { get; }
-    string ChallengeName2 { get; }
+    public int Number { get; }
+    public string Name { get; }
     #endregion
 
 
     #region Methods
-    string SolveChallenge1();
-    string SolveChallenge2();
+    string? SolveTask1();
+
+    string? SolveTask2();
     #endregion
 }

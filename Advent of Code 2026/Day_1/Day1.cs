@@ -2,7 +2,7 @@
 
 namespace Advent_of_Code_2026.Day_1;
 
-public class Day1 : IDay
+public class Day1 : DayBase<int, int>
 {
     #region Fields
     private readonly Dictionary<int, int> _idCounts = [];
@@ -10,18 +10,17 @@ public class Day1 : IDay
 
 
     #region Properties
-    public int Number => 1;
-    public string ChallengeName1 => "Day 1: Dusty Shed";
-    public string ChallengeName2 => "Day 1: Dusty Shed - Part Two";
+    public override int Number => 1;
+    public override string Name => "Dusty Shed";
     #endregion
 
 
     #region Methods
-    public string SolveChallenge1()
+    protected override int Solution1Implementation()
     {
         int id;
         int newCount;
-        foreach (string line in FileReader.ReadLines(Path.Join("Day_1", "input1.txt")))
+        foreach (string line in FileReader.ReadLines(this, "input1.txt"))
         {
             id = int.Parse(line);
             if (_idCounts.TryGetValue(id, out int count))
@@ -41,10 +40,10 @@ public class Day1 : IDay
             result *= entry.Key;
         }
 
-        return result.ToString();
+        return result;
     }
 
-    public string SolveChallenge2()
+    protected override int Solution2Implementation()
     {
         int result = 1;
         foreach (KeyValuePair<int, int> entry in _idCounts.OrderBy(entry => entry.Value).Take(3))
@@ -52,7 +51,7 @@ public class Day1 : IDay
             result *= entry.Key;
         }
 
-        return result.ToString();
+        return result;
     }
     #endregion
 }

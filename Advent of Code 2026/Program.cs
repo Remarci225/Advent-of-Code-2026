@@ -12,18 +12,20 @@ public static class Program
 
 
     #region Methods
-    public static void Main(string[] args)
+    public static void Main()
     {
-        Console.WriteLine("===================\nAdvent of Code 2026\n===================\n\n");
+        Console.WriteLine("===================\nAdvent of Code 2026\n===================");
 
         Stopwatch stopwatch = new();
         stopwatch.Start();
 
         foreach (IDay day in _Days)
         {
-            Console.WriteLine($"Solution for {day.ChallengeName1}: {day.SolveChallenge1()}");
-            Console.WriteLine($"Solution for {day.ChallengeName2}: {day.SolveChallenge2()}");
+            Console.WriteLine($"\n\nDay {day.Number}: {day.Name}");
+            Console.WriteLine($"\tPart One: {day.SolveTask1()}");
+            Console.WriteLine($"\tPart Two: {day.SolveTask2()}");
         }
+
 
         stopwatch.Stop();
 

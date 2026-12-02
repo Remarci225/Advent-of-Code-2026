@@ -2,10 +2,15 @@
 
 public static class FileReader
 {
+    #region Fields
+    private const string _DirectoryNamePrefix = "Day_";
+    #endregion
+
+
     #region Methods
-    public static IEnumerable<string> ReadLines(string filePath)
+    public static IEnumerable<string> ReadLines(IDay day, string fileName)
     {
-        return File.ReadLines(filePath, System.Text.Encoding.UTF8);
+        return File.ReadLines(Path.Join($"{_DirectoryNamePrefix}{day.Number}", fileName), System.Text.Encoding.UTF8);
     }
     #endregion
 }
