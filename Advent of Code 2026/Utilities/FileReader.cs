@@ -12,5 +12,13 @@ public static class FileReader
     {
         return File.ReadLines(Path.Join($"{_DirectoryNamePrefix}{day.Number}", fileName), System.Text.Encoding.UTF8);
     }
+
+    public static string ReadLine(IDay day, string fileName)
+    {
+        IEnumerator<string> lineEnumerator = ReadLines(day, fileName).GetEnumerator();
+        lineEnumerator.MoveNext();
+
+        return lineEnumerator.Current;
+    }
     #endregion
 }

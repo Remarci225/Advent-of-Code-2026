@@ -1,4 +1,5 @@
 ﻿using Advent_of_Code_2026.Day_1;
+using Advent_of_Code_2026.Day_2;
 using Advent_of_Code_2026.Utilities;
 using System.Diagnostics;
 
@@ -7,7 +8,9 @@ namespace Advent_of_Code_2026;
 public static class Program
 {
     #region Fields
-    private static readonly IDay[] _Days = [new Day1()];
+    private static readonly IDay[] _Days = [
+        new Day1(),
+        new Day2()];
     #endregion
 
 
